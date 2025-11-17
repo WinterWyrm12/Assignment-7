@@ -1,4 +1,6 @@
 // Import database and model
+const {db, track} = require("./setup");
+require("dotenv").config();
 
 // Seed data
 const sampleTracks = [
@@ -101,3 +103,21 @@ const sampleTracks = [
 ];
 
 // Seed database with sample data
+async function seedDatabase() {
+  try {
+    await db.authenticate();
+    console.log('Connection to database established successfully.'); 
+    await track.bulkCreate(sampleTracks);
+    console.log('Sample tracks created successfully.')
+    await db.close();
+    console.log('Connection closed.')
+  } catch (error) {
+    console.error('Unable to connect to the database:', error); 
+  }
+}
+
+if (require.main === module) {
+  seedDatabase();
+}
+
+module.exports = {seedDatabase};
